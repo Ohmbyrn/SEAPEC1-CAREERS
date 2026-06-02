@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ร่วมงานกับเรา | Southeast Asian Packaging and Canning</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', 'Noto Sans Thai', sans-serif;
+  background: #F4F6F9;
+  color: #1A1A2E;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── Variables ── */
+:root {
+  --navy: #1F4E79;
+  --blue: #2E86C1;
+  --red: #C0392B;
+  --green: #1A7A4A;
+  --purple: #7D3C98;
+  --orange: #D4861A;
+  --gray: #6B7280;
+  --border: #E2E8F0;
+  --card: #FFFFFF;
+  --bg: #F4F6F9;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  --radius: 12px;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo-area { display: flex; align-items: center; gap: 12px; }
+.logo-box {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #fff;
+}
+.co-name { font-size: 15px; font-weight: 600; color: var(--navy); }
+.co-sub { font-size: 12px; color: var(--gray); }
+.open-badge {
+  background: #EBF5FB;
+  border: 1px solid #AED6F1;
+  color: var(--navy);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.open-badge b { color: var(--red); }
+
+/* ── Hero ── */
+.hero {
+  background: linear-gradient(135deg, #1A1A2E 0%, var(--navy) 55%, var(--blue) 100%);
+  padding: 48px 28px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 40%, rgba(255,255,255,0.06) 0%, transparent 60%);
+}
+.hero h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.hero p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+.search-row {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center;
+  max-width: 700px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.search-wrap { position: relative; flex: 1; min-width: 220px; }
+.search-wrap svg {
+  position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%);
+  width: 16px; height: 16px;
+  color: var(--gray); pointer-events: none;
+}
+input[type="text"], select {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Noto Sans Thai', sans-serif;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  outline: none;
+  transition: border-color .2s, background .2s;
+  backdrop-filter: blur(8px);
+}
+input[type="text"]::placeholder { color: rgba(255,255,255,0.5); }
+input[type="text"]:focus, select:focus {
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.18);
+}
+select {
+  padding-left: 14px;
+  min-width: 150px;
+  flex: none;
+  cursor: pointer;
+}
+select option { background: #1F4E79; color: #fff; }
+
+/* ── Main Content ── */
+.main { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+
+/* ── Tag Filters ── */
+.tag-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tag-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--gray);
+  cursor: pointer;
+  transition: all .18s;
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+.tag-btn:hover { border-color: var(--navy); color: var(--navy); }
+.tag-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.chip {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tag-btn.active .chip { background: rgba(255,255,255,0.25); }
+
+/* ── Results Bar ── */
+.results-bar {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  flex-wrap: wrap; gap: 8px;
+}
+.results-bar span { font-size: 13px; color: var(--gray); }
+.sort-wrap select {
+  padding: 7px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--card);
+  color: var(--navy);
+  backdrop-filter: none;
+  width: auto;
+  min-width: unset;
+}
+
+/* ── Job Card ── */
+.job-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+  animation: fadeUp .3s ease both;
+}
+.job-card:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.job-card.featured { border-color: #F0B429; border-width: 2px; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px; margin-bottom: 14px;
+}
+.card-left { display: flex; align-items: flex-start; gap: 14px; flex: 1; }
+.dept-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.dept-icon.hr     { background: #EBF5FB; }
+.dept-icon.eng    { background: #FEF3C7; }
+.dept-icon.prod   { background: #E9F7EF; }
+.dept-icon.qc     { background: #FDECEA; }
+.dept-icon.wh     { background: #F3F4F6; }
+.dept-icon.admin  { background: #F5EEF8; }
+
+.job-title { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.job-dept  { font-size: 13px; color: var(--gray); }
+
+.badge-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.badge.new      { background: #EBF5FB; color: var(--blue);   border-color: #AED6F1; }
+.badge.urgent   { background: #FDECEA; color: var(--red);    border-color: #F1948A; }
+.badge.featured { background: #FEF3C7; color: #92610A;       border-color: #F0B429; }
+
+.card-meta {
+  display: flex; flex-wrap: wrap;
+  gap: 16px; margin-bottom: 12px;
+}
+.meta-item {
+  display: flex; align-items: center;
+  gap: 5px; font-size: 13px; color: var(--gray);
+}
+.meta-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.card-desc {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 14px;
+  line-height: 1.65;
+}
+
+.card-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.salary-info .salary {
+  font-size: 15px; font-weight: 700; color: var(--navy);
+}
+.salary-info .deadline {
+  font-size: 12px; color: var(--gray);
+  display: flex; align-items: center; gap: 4px; margin-top: 2px;
+}
+.salary-info .deadline svg { width: 13px; height: 13px; }
+
+.apply-btn {
+  padding: 8px 20px;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Noto Sans Thai', sans-serif;
+  transition: background .18s, transform .18s;
+}
+.apply-btn:hover { background: var(--blue); transform: translateY(-1px); }
+
+/* ── Empty State ── */
+.empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--gray);
+}
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+.empty p { font-size: 14px; }
+
+/* ── Modal ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--card);
+  border-radius: 16px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  animation: fadeUp .3s ease;
+}
+.modal-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px;
+  margin-bottom: 20px;
+}
+.modal-title { font-size: 20px; font-weight: 700; color: var(--navy); }
+.modal-dept  { font-size: 14px; color: var(--gray); margin-top: 3px; }
+.modal-close {
+  background: none; border: none;
+  font-size: 22px; cursor: pointer;
+  color: var(--gray); line-height: 1;
+  padding: 2px 6px; border-radius: 6px;
+  transition: background .15s;
+}
+.modal-close:hover { background: #F3F4F6; }
+.modal-section { margin-bottom: 18px; }
+.modal-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+.modal-section p { font-size: 14px; line-height: 1.75; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.modal-tag {
+  background: #EBF5FB;
+  color: var(--navy);
+  border: 1px solid #AED6F1;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.modal-apply {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Noto Sans Thai', sans-serif;
+  margin-top: 20px;
+  transition: opacity .2s;
+}
+.modal-apply:hover { opacity: .88; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.info-item {
+  background: #F8F9FA;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.info-item .lbl { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.info-item .val { font-size: 14px; font-weight: 600; color: var(--navy); }
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 12px;
+  color: var(--gray);
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header { padding: 12px 16px; }
+  .hero   { padding: 36px 16px 32px; }
+  .main   { padding: 18px 14px 40px; }
+  .card-top { flex-direction: column; }
+  .badge-group { margin-top: 8px; }
+  .info-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-box">🏭</div>
+    <div>
+      <div class="co-name">Southeast Asian Packaging and Canning</div>
+      <div class="co-sub">ตำแหน่งงานว่าง / Career Opportunities</div>
+    </div>
+  </div>
+  <div class="open-badge">เปิดรับ <b id="total-count">0</b> ตำแหน่ง</div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <h1>ร่วมงานกับเรา 🤝</h1>
+  <p>ค้นหาตำแหน่งงานที่เหมาะกับคุณ และเติบโตไปพร้อมกับองค์กรระดับโลก</p>
+  <div class="search-row">
+    <div class="search-wrap">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="search-inp" placeholder="ค้นหาตำแหน่ง, แผนก, คำสำคัญ..." oninput="filterJobs()">
+    </div>
+    <select id="dept-sel" onchange="filterJobs()">
+      <option value="">ทุกแผนก</option>
+      <option>HR / บุคคล</option>
+      <option>วิศวกรรม</option>
+      <option>ฝ่ายผลิต</option>
+      <option>QC</option>
+      <option>คลังสินค้า</option>
+      <option>Admin</option>
+    </select>
+    <select id="type-sel" onchange="filterJobs()">
+      <option value="">ทุกประเภท</option>
+      <option>Full-time</option>
+      <option>Part-time</option>
+      <option>สัญญาจ้าง</option>
+    </select>
+  </div>
+</section>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- Tag Filters -->
+  <div class="tag-row" id="tag-row">
+    <button class="tag-btn active" onclick="setTag(this,'')" data-tag="">ทั้งหมด <span class="chip" id="c-all">0</span></button>
+    <button class="tag-btn" onclick="setTag(this,'urgent')" data-tag="urgent">🔴 เร่งด่วน <span class="chip" id="c-urgent">0</span></button>
+    <button class="tag-btn" onclick="setTag(this,'new')" data-tag="new">🆕 ประกาศใหม่ <span class="chip" id="c-new">0</span></button>
+    <button class="tag-btn" onclick="setTag(this,'featured')" data-tag="featured">⭐ แนะนำ <span class="chip" id="c-featured">0</span></button>
+  </div>
+
+  <!-- Results Bar -->
+  <div class="results-bar">
+    <span id="results-txt">กำลังโหลด...</span>
+    <div class="sort-wrap">
+      <select id="sort-sel" onchange="filterJobs()">
+        <option value="newest">ใหม่ล่าสุด</option>
+        <option value="salary">เงินเดือนสูงสุด</option>
+        <option value="slots">รับมากที่สุด</option>
+        <option value="deadline">ใกล้ปิดรับ</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Job List -->
+  <div id="job-list"></div>
+
+</main>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="m-title"></div>
+        <div class="modal-dept" id="m-dept"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+    <button class="modal-apply" id="m-apply-btn">📩 สมัครงานตำแหน่งนี้</button>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  © 2569 Southeast Asian Packaging and Canning, Ltd. | ฝ่ายทรัพยากรบุคคล<br>
+  อีเมล: hr@seapac.com | โทร: 02-XXX-XXXX
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  ✏️  แก้ไขข้อมูลตำแหน่งงานได้ที่นี่เลยครับ
+// ══════════════════════════════════════════════════════
+const JOBS = [
+  {
+    id: 1,
+    title: "เจ้าหน้าที่ HR ประจำโรงงาน (HR Officer)",
+    dept: "HR / บุคคล",
+    deptClass: "hr",
+    icon: "👥",
+    type: "Full-time",
+    location: "สมุทรปราการ",
+    slots: 2,
+    salary: "18,000 – 25,000",
+    salaryNum: 25000,
+    posted: "2 วันที่แล้ว",
+    postedDay: 2,
+    deadline: "31 พ.ค. 2569",
+    deadlineOrder: 1,
+    tags: ["new", "urgent"],
+    desc: "ดูแลเอกสาร HR และงานห้องพยาบาลประจำโรงงาน รับนักศึกษาจบใหม่ ไม่จำเป็นต้องมีประสบการณ์",
+    detail: `<b>รายละเอียดงาน:</b><br>
+• ดูแลเอกสารด้าน HR และงานธุรการบุคคล<br>
+• ประสานงานด้านการสรรหาและคัดเลือกบุคลากร<br>
+• ดูแลงานห้องพยาบาลและสวัสดิการพนักงาน<br>
+• จัดทำรายงานและข้อมูลด้านบุคคล`,
+    qualifications: ["วุฒิปริญญาตรี สาขา HR หรือที่เกี่ยวข้อง", "รับนักศึกษาจบใหม่", "สามารถทำงานในโรงงานได้", "มีมนุษยสัมพันธ์ดี"],
+    benefits: ["ประกันสังคม", "ค่าอาหาร", "ค่าเดินทาง", "โบนัสประจำปี"],
+    contact: "hr@seapac.com | 02-XXX-XXXX ต่อ 101"
+  },
+  {
+    id: 2,
+    title: "วิศวกรซ่อมบำรุง (Maintenance Engineer)",
+    dept: "วิศวกรรม",
+    deptClass: "eng",
+    icon: "⚙️",
+    type: "Full-time",
+    location: "สมุทรปราการ",
+    slots: 1,
+    salary: "35,000 – 50,000",
+    salaryNum: 50000,
+    posted: "5 วันที่แล้ว",
+    postedDay: 5,
+    deadline: "15 มิ.ย. 2569",
+    deadlineOrder: 4,
+    tags: ["featured"],
+    desc: "ดูแลและซ่อมบำรุงเครื่องจักรในโรงงาน วางแผน PM และควบคุมงาน Maintenance ให้เป็นระบบ",
+    detail: `<b>รายละเอียดงาน:</b><br>
+• วางแผนและควบคุม Preventive Maintenance<br>
+• ซ่อมบำรุงเครื่องจักรและระบบสาธารณูปโภค<br>
+• บริหารจัดการทีมช่างในหน่วยงาน<br>
+• จัดทำรายงาน KPI ฝ่ายวิศวกรรม`,
+    qualifications: ["วุฒิปริญญาตรี วิศวกรรมเครื่องกล/ไฟฟ้า", "ประสบการณ์ 3 ปีขึ้นไป", "มีความรู้ด้าน PLC และระบบอัตโนมัติ", "มีใบ กว. จะพิจารณาเป็นพิเศษ"],
+    benefits: ["ประกันสังคม", "ค่าอาหาร", "ค่าเดินทาง", "โบนัส", "ค่า OT"],
+    contact: "hr@seapac.com | 02-XXX-XXXX ต่อ 102"
+  },
+  {
+    id: 3,
+    title: "เจ้าหน้าที่คลังอะไหล่ (Store Keeper)",
+    dept: "วิศวกรรม",
+    deptClass: "eng",
+    icon: "📦",
+    type: "Full-time",
+    location: "สมุทรปราการ",
+    slots: 1,
+    salary: "18,000 – 22,000",
+    salaryNum: 22000,
+    posted: "1 วันที่แล้ว",
+    postedDay: 1,
+    deadline: "30 พ.ค. 2569",
+    deadlineOrder: 0,
+    tags: ["new", "urgent"],
+    desc: "รับ จ่าย จัดเก็บอะไหล่และเครื่องมือ ควบคุม Minimum Stock และจัดทำเอกสารที่เกี่ยวข้องครบถ้วน",
+    detail: `<b>รายละเอียดงาน:</b><br>
+• รับ จัดเก็บ และเบิกจ่ายอะไหล่และเครื่องมือ<br>
+• ควบคุม Stock ไม่ให้ต่ำกว่า Minimum<br>
+• จัดทำเอกสารและบันทึกข้อมูลทุกครั้ง<br>
+• ตรวจนับสินค้าคงคลังตามรอบ`,
+    qualifications: ["วุฒิ ปวส. ขึ้นไป สาขาที่เกี่ยวข้อง", "มีประสบการณ์ด้านคลังสินค้าจะพิจารณาเป็นพิเศษ", "ใช้คอมพิวเตอร์พื้นฐานได้", "มีความละเอียดรอบคอบ"],
+    benefits: ["ประกันสังคม", "ค่าอาหาร", "ค่าเดินทาง", "โบนัสประจำปี"],
+    contact: "hr@seapac.com | 02-XXX-XXXX ต่อ 101"
+  },
+  {
+    id: 4,
+    title: "ช่างควบคุมเครื่อง (Machine Operator)",
+    dept: "ฝ่ายผลิต",
+    deptClass: "prod",
+    icon: "🔧",
+    type: "Full-time",
+    location: "สมุทรปราการ",
+    slots: 5,
+    salary: "16,000 – 20,000",
+    salaryNum: 20000,
+    posted: "7 วันที่แล้ว",
+    postedDay: 7,
+    deadline: "20 มิ.ย. 2569",
+    deadlineOrder: 5,
+    tags: ["new"],
+    desc: "ควบคุมเครื่องจักรในสายการผลิต ตรวจสอบคุณภาพงานเบื้องต้น และบำรุงรักษาเครื่องจักรระดับพื้นฐาน",
+    detail: `<b>รายละเอียดงาน:</b><br>
+• ควบคุมและปรับตั้งเครื่องจักรในสายการผลิต<br>
+• ตรวจสอบคุณภาพผลิตภัณฑ์ระหว่างผลิต<br>
+• ทำ Preventive Maintenance เบื้องต้น<br>
+• บันทึกข้อมูลการผลิตตามที่กำหนด`,
+    qualifications: ["วุฒิ ปวช./ปวส. สาขาช่างยนต์/ไฟฟ้า/เครื่องกล", "มีประสบการณ์ด้านโรงงานจะพิจารณาเป็นพิเศษ", "ทำงานเป็นกะได้", "มีความรับผิดชอบสูง"],
+    benefits: ["ประกันสังคม", "ค่าอาหาร", "ค่า OT", "เบี้ยขยัน"],
+    contact: "hr@seapac.com | 02-XXX-XXXX ต่อ 103"
+  },
+  {
+    id: 5,
+    title: "เจ้าหน้าที่ QC (Quality Control Officer)",
+    dept: "QC",
+    deptClass: "qc",
+    icon: "✅",
+    type: "Full-time",
+    location: "สมุทรปราการ",
+    slots: 2,
+    salary: "20,000 – 28,000",
+    salaryNum: 28000,
+    posted: "10 วันที่แล้ว",
+    postedDay: 10,
+    deadline: "25 มิ.ย. 2569",
+    deadlineOrder: 6,
+    tags: [],
+    desc: "ตรวจสอบคุณภาพสินค้าและกระบวนการผลิตให้เป็นไปตามมาตรฐาน BRCGS, HACCP และ ISO ที่กำหนด",
+    detail: `<b>รายละเอียดงาน:</b><br>
+• ตรวจสอบคุณภาพวัตถุดิบ ระหว่างผลิต และสำเร็จรูป<br>
+• จัดทำเอกสารและรายงาน QC<br>
+• ติดตามและวิเคราะห์ Non-conformance<br>
+• สนับสนุนการ Audit ระบบมาตรฐาน`,
+    qualifications: ["วุฒิปริญญาตรี วิทยาศาสตร์การอาหาร/เทคโนโลยีการอาหาร หรือที่เกี่ยวข้อง", "ประสบการณ์ 1-2 ปีด้าน QC", "มีความรู้ HACCP, GMP จะพิจารณาเป็นพิเศษ"],
+    benefits: ["ประกันสังคม", "ค่าอาหาร", "ค่าเดินทาง", "โบนัส"],
+    contact: "hr@seapac.com | 02-XXX-XXXX ต่อ 104"
+  },
+  {
+    id: 6,
+    title: "Warehouse Supervisor",
+    dept: "คลังสินค้า",
+    deptClass: "wh",
+    icon: "🏭",
+    type: "Full-time",
+    location: "สมุทรปราการ",
+    slots: 1,
+    salary: "30,000 – 40,000",
+    salaryNum: 40000,
+    posted: "14 วันที่แล้ว",
+    postedDay: 14,
+    deadline: "10 มิ.ย. 2569",
+    deadlineOrder: 3,
+    tags: [],
+    desc: "บริหารจัดการคลังสินค้าให้มีประสิทธิภาพ ควบคุมทีมงาน วางแผนการรับ-จ่ายสินค้า และจัดทำรายงานสรุป",
+    detail: `<b>รายละเอียดงาน:</b><br>
+• บริหารจัดการและควบคุมการปฏิบัติงานในคลังสินค้า<br>
+• วางแผนการรับ จัดเก็บ และจ่ายสินค้า<br>
+• บริหารทีมงานในแผนก<br>
+• จัดทำรายงานสรุปประจำวัน/เดือน`,
+    qualifications: ["วุฒิปริญญาตรีขึ้นไป สาขาที่เกี่ยวข้อง", "ประสบการณ์ 3-5 ปีด้านคลังสินค้า", "มีทักษะการบริหารทีม", "ใช้ระบบ WMS หรือ SAP ได้จะพิจารณาเป็นพิเศษ"],
+    benefits: ["ประกันสังคม", "ค่าอาหาร", "ค่าเดินทาง", "โบนัส", "ประกันชีวิต"],
+    contact: "hr@seapac.com | 02-XXX-XXXX ต่อ 101"
+  },
+];
+// ══════════════════════════════════════════════════════
+
+let activeTag = '';
+
+function setTag(btn, tag) {
+  document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeTag = tag;
+  filterJobs();
+}
+
+function filterJobs() {
+  const q    = document.getElementById('search-inp').value.toLowerCase();
+  const dept = document.getElementById('dept-sel').value;
+  const type = document.getElementById('type-sel').value;
+  const sort = document.getElementById('sort-sel').value;
+
+  let jobs = JOBS.filter(j => {
+    const mQ = !q || j.title.toLowerCase().includes(q) || j.dept.toLowerCase().includes(q) || j.desc.toLowerCase().includes(q);
+    const mD = !dept || j.dept === dept;
+    const mT = !type || j.type === type;
+    const mTag = !activeTag || j.tags.includes(activeTag);
+    return mQ && mD && mT && mTag;
+  });
+
+  if (sort === 'salary')   jobs = [...jobs].sort((a, b) => b.salaryNum - a.salaryNum);
+  else if (sort === 'slots')    jobs = [...jobs].sort((a, b) => b.slots - a.slots);
+  else if (sort === 'deadline') jobs = [...jobs].sort((a, b) => a.deadlineOrder - b.deadlineOrder);
+  else jobs = [...jobs].sort((a, b) => a.postedDay - b.postedDay);
+
+  // Update counts
+  document.getElementById('total-count').textContent = JOBS.length;
+  document.getElementById('c-all').textContent     = JOBS.length;
+  document.getElementById('c-urgent').textContent  = JOBS.filter(j => j.tags.includes('urgent')).length;
+  document.getElementById('c-new').textContent     = JOBS.filter(j => j.tags.includes('new')).length;
+  document.getElementById('c-featured').textContent= JOBS.filter(j => j.tags.includes('featured')).length;
+  document.getElementById('results-txt').textContent = `แสดง ${jobs.length} ตำแหน่ง`;
+
+  renderJobs(jobs);
+}
+
+function renderJobs(jobs) {
+  const el = document.getElementById('job-list');
+  if (!jobs.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><p>ไม่พบตำแหน่งงานที่ตรงกับเงื่อนไข<br>ลองเปลี่ยนคำค้นหาหรือตัวกรองครับ</p></div>`;
+    return;
+  }
+  el.innerHTML = jobs.map((j, i) => `
+    <div class="job-card ${j.tags.includes('featured') ? 'featured' : ''}"
+         style="animation-delay:${i * 0.05}s"
+         onclick="openModal(${j.id})">
+      <div class="card-top">
+        <div class="card-left">
+          <div class="dept-icon ${j.deptClass}">${j.icon}</div>
+          <div>
+            <div class="job-title">${j.title}</div>
+            <div class="job-dept">${j.dept} &nbsp;·&nbsp; ${j.type}</div>
+          </div>
+        </div>
+        <div class="badge-group">
+          ${j.tags.includes('new')      ? '<span class="badge new">ใหม่</span>' : ''}
+          ${j.tags.includes('urgent')   ? '<span class="badge urgent">เร่งด่วน</span>' : ''}
+          ${j.tags.includes('featured') ? '<span class="badge featured">แนะนำ</span>' : ''}
+        </div>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          ${j.location}
+        </span>
+        <span class="meta-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+          รับ ${j.slots} อัตรา
+        </span>
+        <span class="meta-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          ${j.posted}
+        </span>
+      </div>
+      <div class="card-desc">${j.desc}</div>
+      <div class="card-footer">
+        <div class="salary-info">
+          <div class="salary">💰 ${j.salary} บาท/เดือน</div>
+          <div class="deadline">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            ปิดรับ ${j.deadline}
+          </div>
+        </div>
+        <button class="apply-btn" onclick="event.stopPropagation(); openModal(${j.id})">ดูรายละเอียด →</button>
+      </div>
+    </div>`).join('');
+}
+
+function openModal(id) {
+  const j = JOBS.find(x => x.id === id);
+  if (!j) return;
+  document.getElementById('m-title').textContent = j.title;
+  document.getElementById('m-dept').textContent  = `${j.dept}  ·  ${j.type}  ·  ${j.location}`;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="info-grid" style="margin-bottom:16px;">
+      <div class="info-item"><div class="lbl">เงินเดือน</div><div class="val">฿${j.salary}</div></div>
+      <div class="info-item"><div class="lbl">จำนวนรับ</div><div class="val">${j.slots} อัตรา</div></div>
+      <div class="info-item"><div class="lbl">วันที่ปิดรับ</div><div class="val">${j.deadline}</div></div>
+      <div class="info-item"><div class="lbl">ประกาศเมื่อ</div><div class="val">${j.posted}</div></div>
+    </div>
+    <div class="modal-section">
+      <h3>รายละเอียดงาน</h3>
+      <p>${j.detail}</p>
+    </div>
+    <div class="modal-section">
+      <h3>คุณสมบัติที่ต้องการ</h3>
+      <p>${j.qualifications.map(q => `• ${q}`).join('<br>')}</p>
+    </div>
+    <div class="modal-section">
+      <h3>สวัสดิการ</h3>
+      <div class="modal-tags">${j.benefits.map(b => `<span class="modal-tag">✓ ${b}</span>`).join('')}</div>
+    </div>
+    <div class="modal-section">
+      <h3>ติดต่อสมัครงาน</h3>
+      <p>${j.contact}</p>
+    </div>
+  `;
+  document.getElementById('m-apply-btn').onclick = () => {
+    alert(`📩 สนใจสมัครตำแหน่ง: ${j.title}\n\nกรุณาส่ง Resume ไปที่:\n${j.contact}`);
+  };
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModalDirect();
+});
+
+// Init
+filterJobs();
+</script>
+</body>
+</html>
